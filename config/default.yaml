@@ -1,0 +1,39 @@
+# Streaming Validation Configuration
+# -----------------------------------
+
+# LLM settings
+llm:
+  model: "gpt-4o-mini"
+  temperature: 0.7
+  max_tokens: 1024
+
+# Guard settings
+guard:
+  name: "streaming-guard"
+  # on_fail action for validators: noop, exception, fix, filter, refrain
+  # Note: "reask" is NOT supported with streaming
+  on_fail: "noop"
+
+# Validators to apply during streaming
+# Install from Guardrails Hub before use:
+#   guardrails hub install hub://guardrails/toxic_language
+#   guardrails hub install hub://guardrails/regex_match
+validators:
+  - name: "toxic_language"
+    hub_uri: "hub://guardrails/toxic_language"
+    params:
+      threshold: 0.5
+      validation_method: "sentence"
+    on_fail: "fix"
+
+# Streaming settings
+streaming:
+  # Whether to display output in real-time
+  display_realtime: true
+  # Whether to show validation status per chunk
+  show_chunk_status: true
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
